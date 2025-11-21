@@ -1,15 +1,15 @@
 import { Link, NavLink } from "react-router-dom";
 
-const navPageCls = ({ isActive }: { isActive: boolean }) =>
+const linkPageCls = ({ isActive }: { isActive: boolean }) =>
   "px-3 py-2 rounded-xl2 " +
   (isActive ? "bg-primary/10 text-accent" : "text-gray-700 hover:bg-gray-50");
 
-const navSectionCls =
+const linkSectionCls =
   "px-3 py-2 rounded-xl2 text-gray-700 hover:bg-gray-50";
 
 export default function NavBar() {
   return (
-    <header className="border-b">
+    <header className="border-b bg-white/90 backdrop-blur sticky top-0 z-50">
       <div className="mx-auto w-full max-w-[var(--app-max)] px-4 py-3 flex items-center justify-between">
         <Link to="/" className="font-semibold text-xl text-accent">
           <img
@@ -19,31 +19,31 @@ export default function NavBar() {
         </Link>
 
         <nav className="flex gap-1">
-          {/* One-page sections */}
-          <Link to="/#accueil" className={navSectionCls}>
+          {/* Liens SECTIONS = ancres vers la home */}
+          <a href="/#accueil" className={linkSectionCls}>
             Accueil
-          </Link>
-          <Link to="/#a-propos" className={navSectionCls}>
+          </a>
+          <a href="/#a-propos" className={linkSectionCls}>
             À propos
-          </Link>
-          <Link to="/#produits-services" className={navSectionCls}>
+          </a>
+          <a href="/#produits-services" className={linkSectionCls}>
             Produits&Services
-          </Link>
-          <Link to="/#galerie" className={navSectionCls}>
+          </a>
+          <a href="/#galerie" className={linkSectionCls}>
             Galerie
-          </Link>
-          <Link to="/#contact" className={navSectionCls}>
+          </a>
+          <a href="/#contact" className={linkSectionCls}>
             Contact
-          </Link>
+          </a>
 
-          {/* Pages dédiées (on garde les routes) */}
-          <NavLink to="/commander-eau" className={navPageCls}>
+          {/* Liens PAGES = router normal */}
+          <NavLink to="/commander-eau" className={linkPageCls}>
             Commander eau
           </NavLink>
-          <NavLink to="/commander-jus" className={navPageCls}>
+          <NavLink to="/commander-jus" className={linkPageCls}>
             Commander jus
           </NavLink>
-          <NavLink to="/qr" className={navPageCls}>
+          <NavLink to="/qr" className={linkPageCls}>
             QR
           </NavLink>
         </nav>

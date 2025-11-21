@@ -1,5 +1,14 @@
 import { Link } from "react-router-dom";
-import { Droplets, Apple, Sprout, Phone, ArrowRight } from "lucide-react";
+import {
+  Droplets,
+  Apple,
+  Sprout,
+  Phone,
+  ArrowRight,
+  Truck,
+  Headphones,
+  ShoppingCart,
+} from "lucide-react";
 
 import About from "./About";
 import Products from "./Products";
@@ -36,14 +45,23 @@ export default function Home() {
                   </h1>
 
                   <p className="text-white/90 text-base md:text-xl max-w-2xl">
-                    Votre partenaire de confiance pour l&apos;eau pure, les jus naturels
-                    et les solutions agricoles au Sénégal.
+                    Votre partenaire de confiance pour l&apos;eau pure, les jus
+                    naturels et les solutions agricoles au Sénégal.
                   </p>
 
                   <div className="flex flex-wrap gap-3 pt-2">
-                    <Badge icon={<Droplets className="size-10 text-sky-600" />} label="Eau Pure" />
-                    <Badge icon={<Apple className="size-10 text-orange-600" />} label="Jus Naturels" />
-                    <Badge icon={<Sprout className="size-10 text-green-600" />} label="Agriculture" />
+                    <Badge
+                      icon={<Droplets className="size-10 text-sky-600" />}
+                      label="Eau Pure"
+                    />
+                    <Badge
+                      icon={<Apple className="size-10 text-orange-600" />}
+                      label="Jus Naturels"
+                    />
+                    <Badge
+                      icon={<Sprout className="size-10 text-green-600" />}
+                      label="Agriculture"
+                    />
                   </div>
 
                   <div className="flex flex-wrap gap-3 pt-4">
@@ -73,15 +91,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== SECTIONS ONE-PAGE ===== */}
-      <About />
-      <Products />
-      <Gallery />
-      <Contact />
+      {/* ===== AUTRES SECTIONS AVEC ESPACE ENTRE ELLES ===== */}
+      <div className="space-y-24 md:space-y-32">
+        <About />
+        <Products />
+        <CommanderSection />
+        <Gallery />
+        <Contact />
+      </div>
     </>
   );
 }
 
+/** Badge du hero */
 function Badge({ icon, label }: { icon: React.ReactNode; label: string }) {
   return (
     <span
@@ -91,5 +113,133 @@ function Badge({ icon, label }: { icon: React.ReactNode; label: string }) {
       {icon}
       <span className="text-sm font-medium">{label}</span>
     </span>
+  );
+}
+
+/* =========================================================
+   SECTION COMMANDER (après Produits & Services)
+   ========================================================= */
+
+function CommanderSection() {
+  return (
+    <section id="commander" className="bg-white">
+      <div className="max-w-[min(100vw-2rem,1600px)] mx-auto px-3 md:px-6 py-16 md:py-20">
+        {/* Ligne de 3 features */}
+        <div className="grid gap-8 md:grid-cols-3 mb-12 md:mb-16">
+          <FeatureItem
+            icon={
+              <Truck className="w-7 h-7 text-white" />
+            }
+            title="Livraison Rapide"
+            text="Partout à Dakar et banlieue en moins de 2h."
+          />
+          <FeatureItem
+            icon={
+              <Headphones className="w-7 h-7 text-white" />
+            }
+            title="Service Client"
+            text="Support 7j/7 via WhatsApp et téléphone."
+          />
+          <FeatureItem
+            icon={
+              <ShoppingCart className="w-7 h-7 text-white" />
+            }
+            title="Commande Facile"
+            text="Interface simple et sécurisé."
+          />
+        </div>
+
+        {/* Titre & sous-titre */}
+        <div className="text-center mb-10 md:mb-14">
+          <h2 className="text-3xl md:text-4xl font-extrabold">
+            Commander en ligne
+          </h2>
+          <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
+            Commandez facilement votre eau ou vos jus naturels. Livraison rapide
+            partout à Dakar et banlieue.
+          </p>
+        </div>
+
+        {/* Deux cartes de commande */}
+        <div className="grid gap-6 md:grid-cols-2">
+          <CommandCard
+            to="/commander-eau"
+            iconBg="bg-sky-100"
+            iconCircle="bg-sky-400"
+            icon={<Droplets className="w-6 h-6 text-white" />}
+            title="Commander de l'eau"
+            text="Eau pure et minérale en bouteilles et bidons."
+          />
+          <CommandCard
+            to="/commander-jus"
+            iconBg="bg-orange-100"
+            iconCircle="bg-orange-400"
+            icon={<Apple className="w-6 h-6 text-white" />}
+            title="Commander des jus"
+            text="Jus naturels et boissons traditionnelles."
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FeatureItem({
+  icon,
+  title,
+  text,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="flex flex-col items-center text-center gap-3">
+      <div className="rounded-full bg-emerald-500/90 p-[2px]">
+        <div className="rounded-full bg-emerald-500 w-14 h-14 flex items-center justify-center shadow-lg">
+          {icon}
+        </div>
+      </div>
+      <div className="font-semibold text-base md:text-lg">{title}</div>
+      <p className="text-sm md:text-sm text-gray-500 max-w-xs">
+        {text}
+      </p>
+    </div>
+  );
+}
+
+function CommandCard({
+  to,
+  iconBg,
+  iconCircle,
+  icon,
+  title,
+  text,
+}: {
+  to: string;
+  iconBg: string;
+  iconCircle: string;
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="group rounded-[1.75rem] border border-slate-200 bg-white px-6 py-6 md:px-10 md:py-8
+                 shadow-sm hover:shadow-md hover:border-emerald-200 transition flex flex-col items-center text-center gap-4"
+    >
+      <div className={`${iconBg} rounded-full p-2`}>
+        <div className={`${iconCircle} rounded-full w-12 h-12 flex items-center justify-center`}>
+          {icon}
+        </div>
+      </div>
+      <div>
+        <h3 className="font-semibold text-lg md:text-xl mb-1 group-hover:text-emerald-700">
+          {title}
+        </h3>
+        <p className="text-sm md:text-sm text-gray-500">{text}</p>
+      </div>
+    </Link>
   );
 }
