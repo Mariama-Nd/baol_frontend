@@ -2,7 +2,7 @@ import { Users2, Award, MapPin, Clock } from "lucide-react";
 
 export default function About() {
   return (
-    <section className="mx-auto px-3 md:px-6 py-16 md:py-10 max-w-[min(100vw-2rem,1600px)]">
+    <section id="a-propos" className="mx-auto px-3 md:px-6 py-16 md:py-10 max-w-[min(100vw-2rem,1600px)]">
       {/* ratio maîtrisé + largeur réelle */}
       <div className="grid lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-12 xl:gap-16 items-start">
         {/* Colonne gauche */}

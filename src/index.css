@@ -11,3 +11,7 @@
 
 /* ⬇️ élargit la largeur max globale */
 :root { --app-max: 1440px; }
+html {
+  scroll-behavior: smooth;
+}
+

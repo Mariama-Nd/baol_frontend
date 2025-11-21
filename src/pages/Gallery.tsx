@@ -5,7 +5,7 @@ export default function Gallery() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section className="space-y-6">
+    <section id="galerie" className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold text-accent">Galerie</h1>
         <p className="text-gray-700">Un aperçu de nos activités et produits.</p>

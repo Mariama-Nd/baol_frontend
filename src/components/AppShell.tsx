@@ -10,7 +10,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-      <WhatsAppFloat phone="+221773396340" />
+      <WhatsAppFloat phone="+221776209714" />
     </div>
   );
 }

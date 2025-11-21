@@ -54,7 +54,7 @@ export default function Contact() {
   const whatsappNumber = "221776209714"; // BAOL
 
   return (
-    <section className="relative">
+    <section id="contact" className="relative">
       {/* ======== CARTE FULL-BLEED EN-HAUT ======== */}
       <FullBleedMap center={COMPANY_POS} zoom={13} />
 

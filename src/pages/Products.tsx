@@ -11,7 +11,7 @@ const HEADER_H = "h-56 md:h-64 lg:h-72";
 
 export default function Products() {
   return (
-    <section className="mx-auto px-3 md:px-6 py-12 md:py-5 max-w-[min(100vw-2rem,1600px)]">
+    <section id="produits-services" className="mx-auto px-3 md:px-6 py-12 md:py-5 max-w-[min(100vw-2rem,1600px)]">
       <div className="text-center mb-10 md:mb-14">
         <h1 className="text-3xl md:text-5xl font-extrabold">Nos Produits &amp; Services</h1>
         <p className="mt-4 text-gray-600 text-base md:text-lg max-w-3xl mx-auto">
